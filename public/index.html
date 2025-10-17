@@ -1,43 +1,252 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StyleCasa — Boutiques à Casablanca</title>
+  <meta name="description" content="Parcourez les boutiques locales de Casablanca et découvrez leurs articles.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#F7F3EF; --card:#fff; --ink:#111; --muted:#6b6b6b;
+      --line:#ebe7e2; --accent:#111; --accent-ink:#fff;
+      --radius:16px; --shadow:0 8px 28px rgba(17,17,17,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:24px}
+    header{
+      position:sticky;top:0;z-index:10;background:rgba(247,243,239,.7);
+      backdrop-filter:saturate(140%) blur(8px); border-bottom:1px solid var(--line);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+    .logo-badge{width:28px;height:28px;border-radius:8px;background:#111;color:#fff;display:grid;place-items:center;font-size:14px}
+    .nav-actions{display:flex;gap:10px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;
+      border-radius:12px;border:1px solid #0001;background:#fff;font-weight:600;transition:.2s
+    }
+    .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px #0001}
+    .btn-primary{background:var(--accent);color:var(--accent-ink);border-color:#000}
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:36px 0}
+    .hero-card{background:var(--card);border-radius:calc(var(--radius)*1.4);padding:36px;box-shadow:var(--shadow)}
+    .hero h1{font-size:42px;line-height:1.08;margin:0 0 10px}
+    .lead{color:var(--muted);font-size:18px;margin:0 0 18px}
+    .hero-visual{
+      min-height:320px;background:linear-gradient(180deg,#efe9e2,#fff); border-radius:calc(var(--radius)*1.4);
+      display:grid;place-items:center; box-shadow:var(--shadow)
+    }
+    .hero-visual .mock{
+      width:88%; max-width:520px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:16px;
+      display:grid;grid-template-columns:1fr 1fr;gap:12px
+    }
+    .mock .cell{height:96px;border-radius:14px;background:linear-gradient(135deg,#f5efe8,#fff);border:1px solid var(--line)}
+    /* Toolbar filtres */
+    .toolbar{
+      background:var(--card);border-radius:14px;padding:12px;border:1px solid var(--line);display:grid;gap:10px;box-shadow:var(--shadow)
+    }
+    .toolbar-row{display:flex;gap:10px;flex-wrap:wrap}
+    .input, .select{
+      height:44px;border-radius:12px;border:1px solid var(--line);padding:0 12px;background:#fff;min-width:200px;
+      font:inherit
+    }
+    .chip{height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    /* Grid boutiques */
+    .section{padding:18px 0 56px}
+    .section h2{font-size:26px;margin:0 0 8px}
+    .muted{color:var(--muted)}
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+    .card{
+      background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;border:1px solid var(--line)
+    }
+    .thumb{height:150px;background:linear-gradient(135deg,#ece6df,#f9f6f2);display:flex;align-items:flex-end;justify-content:flex-end;padding:10px}
+    .badge{background:rgba(17,17,17,.85);color:#fff;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600}
+    .body{padding:14px 16px}
+    .shop{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+    .avatar{width:42px;height:42px;border-radius:12px;background:#111;color:#fff;display:grid;place-items:center;font-weight:700}
+    .body h3{margin:0;font-size:16px}
+    .meta{color:var(--muted);font-size:13px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .tag{border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12px;background:#fff}
+    .foot{display:flex;gap:8px;padding:10px 16px 16px}
+    .btn-mini{height:36px;padding:0 12px;border-radius:10px;background:#fff;border:1px solid #0001;font-weight:600}
+    .btn-mini.primary{background:var(--accent);color:#fff;border-color:#000}
+    footer{padding:56px 0;color:#6a6a6a;font-size:14px}
+    .foot-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    @media (max-width: 980px){ .hero{grid-template-columns:1fr} .grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width: 640px){
+      .container{padding:18px} .hero h1{font-size:34px} .grid{grid-template-columns:1fr}
+      .input,.select{min-width:unset;flex:1}
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <div class="logo"><div class="logo-badge">SC</div><div>StyleCasa</div></div>
+      <nav class="nav-actions">
+        <a class="btn" href="#boutiques">Boutiques</a>
+        <a class="btn" href="#" title="Prochainement">Créer un profil</a>
+        <a class="btn btn-primary" href="#boutiques">Explorer</a>
+      </nav>
+    </div>
+  </header>
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-card">
+        <h1 id="hero-title">Boutiques locales, styles authentiques — à Casablanca</h1>
+        <p class="lead">Parcourez les boutiques partenaires, découvrez leurs articles et composez votre look. 100% local, simple et rapide.</p>
+        <div class="toolbar" role="search">
+          <div class="toolbar-row">
+            <input id="q" class="input" type="search" placeholder="Rechercher une boutique (nom, adresse, tag)…” />
+            <select id="district" class="select" aria-label="Filtrer par quartier">
+              <option value="">Quartier — Tous</option>
+              <option>Maarif</option><option>Gauthier</option><option>Bourgogne</option><option>Anfa</option><option>Centre</option>
+            </select>
+            <select id="style" class="select" aria-label="Filtrer par style">
+              <option value="">Style — Tous</option>
+              <option>Streetwear</option><option>Chic</option><option>Basics</option><option>Vintage</option><option>Sneakers</option><option>Denim</option>
+            </select>
+            <button id="apply" class="btn btn-primary" type="button">Filtrer</button>
+            <button id="reset" class="btn" type="button">Réinitialiser</button>
+          </div>
+          <div id="activeFilters" class="chips" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock">
+          <div class="cell"></div><div class="cell"></div>
+          <div class="cell"></div><div class="cell"></div>
+        </div>
+      </div>
+    </section>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+    <!-- BOUTIQUES -->
+    <section id="boutiques" class="section" aria-labelledby="shops-title">
+      <h2 id="shops-title">Boutiques partenaires</h2>
+      <p class="muted">Cliquez sur une boutique pour voir ses articles.</p>
+      <div id="grid" class="grid" role="list"></div>
+    </section>
+  </main>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+  <footer>
+    <div class="container foot-wrap">
+      <div>© <span id="y"></span> StyleCasa — Casablanca, Maroc</div>
+      <div class="muted">Partenariats : hello@stylecasa.ma</div>
+    </div>
+  </footer>
+
+  <script>
+    // ------ Données boutiques (exemple) ------
+    const SHOPS = [
+      { id:"urban-street", name:"Urban Street Maarif", district:"Maarif", address:"Rue Ahmed El Mokri", 
+        tags:["Streetwear","Homme","T-Shirts"], badge:"Nouveautés", initials:"US" },
+      { id:"atelier-zayna", name:"Atelier Zayna", district:"Gauthier", address:"Bd Anfa", 
+        tags:["Chic","Femme","Robes"], badge:"Collection", initials:"AZ" },
+      { id:"casa-sneakers", name:"Casa Sneakers", district:"Bourgogne", address:"Av. Taha Hussein", 
+        tags:["Sneakers","Mixte","Drops"], badge:"Drops", initials:"CS" },
+      { id:"medina-vintage", name:"Medina Vintage", district:"Centre", address:"Ancienne médina", 
+        tags:["Vintage","Mixte","Vestes"], badge:"Sélection", initials:"MV" },
+      { id:"belle-basique", name:"Belle & Basique", district:"Anfa", address:"Rue Ain Harrouda", 
+        tags:["Basics","Femme","Tops"], badge:"Nouveaux tops", initials:"BB" },
+      { id:"nord-sud-denim", name:"Nord Sud Denim", district:"Maarif", address:"Av. Massira", 
+        tags:["Denim","Mixte","Jeans"], badge:"Denim", initials:"ND" },
+      { id:"casachic", name:"Casa Chic", district:"Gauthier", address:"Rue Molière", 
+        tags:["Chic","Femme","Accessoires"], badge:"Nouveauté", initials:"CC" },
+      { id:"run-casa", name:"Run Casa", district:"Anfa", address:"Bd Zerktouni", 
+        tags:["Sport","Mixte","Sneakers"], badge:"Sport", initials:"RC" }
+    ];
+
+    // ------ Helpers ------
+    const $ = (q, root=document)=>root.querySelector(q);
+    const grid = $("#grid"), year = $("#y"), q = $("#q"), district = $("#district"), style = $("#style"), active = $("#activeFilters");
+
+    function makeCard(s){
+      const el = document.createElement("article");
+      el.className = "card";
+      el.setAttribute("role","listitem");
+      el.innerHTML = `
+        <a href="boutique.html?id=${encodeURIComponent(s.id)}" aria-label="Ouvrir ${s.name}">
+          <div class="thumb"><div class="badge">${s.badge || "En vedette"}</div></div>
+          <div class="body">
+            <div class="shop">
+              <div class="avatar" aria-hidden="true">${(s.initials||"SC").slice(0,2).toUpperCase()}</div>
+              <div>
+                <h3>${s.name}</h3>
+                <div class="meta">${s.district} • ${s.address}</div>
+              </div>
+            </div>
+            <div class="tags">${s.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+          </div>
+          <div class="foot">
+            <button class="btn-mini" type="button" onclick="event.preventDefault();window.open('https://maps.google.com/?q=${encodeURIComponent(s.address+' Casablanca')}', '_blank')">📍 Itinéraire</button>
+            <button class="btn-mini primary" type="button" onclick="event.preventDefault();window.location.href='boutique.html?id=${encodeURIComponent(s.id)}'">Voir les articles</button>
+          </div>
+        </a>
+      `;
+      return el;
+    }
+
+    function render(list){
+      grid.innerHTML = "";
+      if(!list.length){
+        grid.innerHTML = `<div class="muted" style="grid-column:1/-1">Aucune boutique ne correspond aux filtres.</div>`;
+        return;
+      }
+      list.forEach(s=>grid.appendChild(makeCard(s)));
+    }
+
+    function applyFilters(){
+      const term = (q.value||"").trim().toLowerCase();
+      const d = (district.value||"").trim();
+      const st = (style.value||"").trim();
+      const filtered = SHOPS.filter(s=>{
+        const matchesTerm = !term || [s.name,s.address,s.district,(s.tags||[]).join(" ")].join(" ").toLowerCase().includes(term);
+        const matchesDistrict = !d || s.district === d;
+        const matchesStyle = !st || (s.tags||[]).includes(st);
+        return matchesTerm && matchesDistrict && matchesStyle;
+      });
+      render(filtered);
+      renderActive(term,d,st);
+    }
+
+    function renderActive(term,d,st){
+      active.innerHTML = "";
+      const chips = [];
+      if(term) chips.push({k:"Recherche", v:term, clear:()=>{q.value=""; applyFilters();}});
+      if(d) chips.push({k:"Quartier", v:d, clear:()=>{district.value=""; applyFilters();}});
+      if(st) chips.push({k:"Style", v:st, clear:()=>{style.value=""; applyFilters();}});
+      chips.forEach(c=>{
+        const span = document.createElement("button");
+        span.className = "chip";
+        span.type = "button";
+        span.innerHTML = `${c.k}: ${c.v} &nbsp;×`;
+        span.addEventListener("click", c.clear);
+        active.appendChild(span);
+      });
+    }
+
+    // ------ Events ------
+    document.addEventListener("DOMContentLoaded", ()=>{
+      year.textContent = new Date().getFullYear();
+      render(SHOPS);
+
+      $("#apply").addEventListener("click", applyFilters);
+      $("#reset").addEventListener("click", ()=>{
+        q.value=""; district.value=""; style.value="";
+        applyFilters();
+      });
+      q.addEventListener("keydown", e=>{ if(e.key==="Enter") applyFilters(); });
+    });
+  </script>
+</body>
 </html>
